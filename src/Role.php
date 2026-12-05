@@ -103,8 +103,8 @@ class Role extends Model
      */
     public function revoke($permission)
     {
-        if (\is_string($permission)) {           
-            Permission::findOrFail($permission)->delete();
+        if (\is_string($permission)) {
+            $this->getPermissions()->where('permission_slug', $permission)->delete();
             
             $this->setRelations([]);
 
